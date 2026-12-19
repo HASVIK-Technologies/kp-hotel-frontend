@@ -4,7 +4,8 @@ Guest website + admin console, exported as static files. Full guide: [`../docs/F
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000   (the API must run on :4001: use `npm run dev` at the repo root)
+npm run dev            # webpack dev server (reliable on Windows); `npm run dev:turbo` for Turbopack
+                       # http://localhost:3000   (the API must run on :4001: use `npm run dev` at the repo root)
 npm run check          # typecheck + unit tests
 npm run build          # static export → out/   (set NEXT_PUBLIC_API_URL for production)
 ```

@@ -17,7 +17,7 @@ function Return() {
     if (!orderId) return setState("unknown");
     let cancelled = false;
     (async () => {
-      // The gateway can take a few seconds to settle; poll the server (which re-verifies with Cashfree).
+      // The gateway can take a few seconds to settle; poll the server (which re-verifies with the gateway).
       for (let i = 0; i < 8 && !cancelled; i++) {
         try {
           const r = await publicApi.verifyPayment(orderId);

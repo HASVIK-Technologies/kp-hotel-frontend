@@ -8,7 +8,7 @@ import { fmtDate } from "@/lib/format";
 import { Card, Empty, ErrorNote, inputCls, Loading, PageTitle, StatusBadge, Table, Td, Th } from "@/components/admin/primitives";
 import { useLoad } from "@/hooks/useLoad";
 
-const LABEL: Record<string, string> = { ONLINE: "Online (Cashfree)", CASH: "Cash", CARD: "Card (POS)", UPI: "UPI", NET_BANKING: "Net banking", BANK_TRANSFER: "Bank transfer", CHEQUE: "Cheque" };
+const LABEL: Record<string, string> = { ONLINE: "Online (Razorpay)", CASH: "Cash", CARD: "Card (POS)", UPI: "UPI", NET_BANKING: "Net banking", BANK_TRANSFER: "Bank transfer", CHEQUE: "Cheque" };
 
 export default function PaymentsPage() {
   const { data, error, loading } = useLoad(() => adminApi.payments());

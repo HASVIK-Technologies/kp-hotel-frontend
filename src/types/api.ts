@@ -140,8 +140,8 @@ export interface Payment {
   chequeNumber?: string;
   chequeBank?: string;
   chequeDate?: string;
-  cashfreeOrderId?: string;
-  cashfreePaymentId?: string;
+  gatewayOrderId?: string;
+  gatewayPaymentId?: string;
   note?: string;
   resolvedAt?: string; // cheque cleared/bounced at
   resolvedBy?: string;
@@ -306,10 +306,17 @@ export interface QuoteRequest {
 
 /* ------------------------------------------------------- payments / invoices */
 export interface GatewaySession {
+  provider: "razorpay" | "cashfree";
+  /** The gateway's order id (also what the return page and webhooks use). */
   orderId: string;
+  /** Cashfree: payment session id. Razorpay: same as orderId. */
   paymentSessionId: string;
   mode: "mock" | "sandbox" | "production";
   amountPaise: number;
+  /** Razorpay's public key id (safe to expose). */
+  keyId?: string;
+  prefill?: { name: string; email: string; contact: string };
+  description?: string;
 }
 export interface InvoiceRow {
   invoice: Invoice;

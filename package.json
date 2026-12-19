@@ -4,7 +4,8 @@
   "private": true,
   "description": "Hotel KP & Restaurant — guest website and staff console (Next.js static export)",
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "next dev --webpack -p 3000",
+    "dev:turbo": "next dev --turbopack -p 3000",
     "build": "next build",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit --incremental false",

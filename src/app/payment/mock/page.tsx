@@ -35,7 +35,7 @@ function Mock() {
     <div className="grid min-h-screen place-items-center bg-sand-soft px-4">
       <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-lift ring-1 ring-line">
         <p className="eyebrow text-brass-deep">Local simulator · not a real payment</p>
-        <h1 className="mt-2 text-3xl text-green">Cashfree checkout (mock)</h1>
+        <h1 className="mt-2 text-3xl text-green">Payment checkout (mock)</h1>
         <p className="mt-1 break-all text-xs text-muted">Order {orderId}</p>
         <div role="radiogroup" aria-label="Payment method" className="mt-6 grid grid-cols-3 gap-2">
           {METHODS.map(({ id, label, Icon }) => (
@@ -50,7 +50,7 @@ function Mock() {
           <Button size="lg" loading={busy === "SUCCESS"} disabled={!!busy} onClick={() => finish("SUCCESS")}>Simulate successful payment</Button>
           <Button size="lg" variant="danger" loading={busy === "FAILED"} disabled={!!busy} onClick={() => finish("FAILED")}>Simulate failed payment</Button>
         </div>
-        <p className="mt-5 text-xs text-muted">In sandbox/production this page is replaced by Cashfree&apos;s hosted checkout.</p>
+        <p className="mt-5 text-xs text-muted">In sandbox/production this page is replaced by the payment gateway&apos;s secure checkout.</p>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { CalendarPlus, Check, CreditCard, Download, MapPin, Settings2, Printer, Mail, Loader2 } from "lucide-react";
 import { publicApi } from "@/services/api";
+import { startCheckout } from "@/lib/checkout";
 import type { GuestInvoiceInfo } from "@/types/api";
 import type { Booking } from "@/types/api";
 import { downloadIcs } from "@/lib/ics";
@@ -20,6 +21,22 @@ export function ConfirmationClient() {
   const [token, setToken] = useState<string | null>(sp.get("t"));
   const [state, setState] = useState<{ booking: Booking; invoice: GuestInvoiceInfo | null } | "missing" | "loading">("loading");
   const reduce = useReducedMotion();
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState("");
+
+  const resumePayment = async () => {
+    if (!ref || !token) return;
+    setPaying(true);
+    setPayError("");
+    try {
+      const { payment } = await publicApi.retryPayment(ref, { t: token });
+      await startCheckout(payment);
+    } catch (e) {
+      setPayError((e as Error).message);
+    } finally {
+      setPaying(false);
+    }
+  };
 
   useEffect(() => {
     if (!ref) return setState("missing");
@@ -66,6 +83,7 @@ export function ConfirmationClient() {
       </div>
 
       <div className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-3 print:hidden">
+        {awaiting && booking.payMode === "online" && <Button variant="gold" loading={paying} onClick={resumePayment}><CreditCard className="size-4" aria-hidden /> Complete payment</Button>}
         {invoice && <ButtonLink variant="primary" href={invoice.pdfUrl} target="_blank" rel="noopener noreferrer"><Download className="size-4" aria-hidden /> GST invoice (PDF)</ButtonLink>}
         {invoice?.payUrl && booking.status !== "CANCELLED" && <ButtonLink variant="gold" href={invoice.payUrl}><CreditCard className="size-4" aria-hidden /> Pay balance online</ButtonLink>}
         <Button variant="secondary" onClick={() => downloadIcs(booking)}><CalendarPlus className="size-4" aria-hidden /> Add to Calendar</Button>
@@ -73,6 +91,8 @@ export function ConfirmationClient() {
         <ButtonLink variant="secondary" href={`/manage-booking?ref=${booking.ref}`}><Settings2 className="size-4" aria-hidden /> Manage Booking</ButtonLink>
         <Button variant="ghost" onClick={() => window.print()}><Printer className="size-4" aria-hidden /> Print</Button>
       </div>
+
+      {payError && <p role="alert" className="mx-auto mt-4 max-w-3xl font-medium text-danger">{payError}</p>}
 
       <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-white/60 p-5 text-left text-sm text-ink/80 ring-1 ring-line">
         <p className="eyebrow mb-2 text-brass-deep">What happens next</p>
