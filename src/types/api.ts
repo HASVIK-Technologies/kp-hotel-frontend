@@ -143,6 +143,8 @@ export interface Payment {
   cashfreeOrderId?: string;
   cashfreePaymentId?: string;
   note?: string;
+  resolvedAt?: string; // cheque cleared/bounced at
+  resolvedBy?: string;
 }
 
 
