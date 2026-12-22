@@ -17,7 +17,7 @@ import { useCatalog } from "@/hooks/useCatalog";
 import { useHydrated } from "@/hooks/useHydrated";
 import { useQuote } from "@/hooks/useQuote";
 import { useRoom } from "@/hooks/useRooms";
-import { startCheckout } from "@/lib/cashfree-checkout";
+import { CheckoutDismissed, startCheckout } from "@/lib/checkout";
 import { cn } from "@/lib/cn";
 import { fmtDate, inr, plural } from "@/lib/format";
 import { checkoutSchema, type CheckoutFormValues } from "@/lib/schemas";
@@ -102,8 +102,15 @@ export function CheckoutClient() {
         /* private mode */
       }
       resetDraft();
-      if (v.method === "online" && res.payment) await startCheckout(res.payment);
-      else router.push(routes.confirmation(res.booking.ref, res.accessToken));
+      if (v.method === "online" && res.payment) {
+        try {
+          await startCheckout(res.payment);
+        } catch (e) {
+          // Closed the payment window: the room is still held, so land on the booking page where they can resume payment.
+          if (e instanceof CheckoutDismissed) return void router.push(routes.confirmation(res.booking.ref, res.accessToken));
+          throw e;
+        }
+      } else router.push(routes.confirmation(res.booking.ref, res.accessToken));
     } catch (e) {
       setProcessing(false);
       if (e instanceof ApiError) {
@@ -200,7 +207,7 @@ export function CheckoutClient() {
 
               <div className="mt-5 rounded-xl bg-sand-soft p-4 text-sm text-ink/80" aria-live="polite">
                 {method === "online" ? (
-                  <p className="flex gap-3"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-action" aria-hidden /><span>You&apos;ll complete payment on <b>Cashfree&apos;s secure page</b> using card, UPI, net banking or wallet. We never see or store your card or UPI details. Your room is held for 20 minutes.</span></p>
+                  <p className="flex gap-3"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-action" aria-hidden /><span>You&apos;ll complete payment on <b>Razorpay&apos;s secure checkout</b> using card, UPI, net banking or wallet. We never see or store your card or UPI details. Your room is held for 20 minutes.</span></p>
                 ) : (
                   <p>Reserve now and pay the full amount at the front desk on arrival. Your booking is held with free cancellation up to 48 hours before check-in.</p>
                 )}

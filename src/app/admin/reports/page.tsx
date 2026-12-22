@@ -11,7 +11,7 @@ import { monthStartISO, todayISO } from "@/lib/format";
 import { btn } from "@/components/admin/primitives";
 
 const BUCKETS: [string, string][] = [["current", "Not yet due"], ["d1_30", "1–30 days"], ["d31_60", "31–60 days"], ["d61_90", "61–90 days"], ["d90plus", "90+ days"]];
-const METHODS: Record<string, string> = { ONLINE: "Online (Cashfree)", CASH: "Cash", CARD: "Card (POS)", UPI: "UPI", NET_BANKING: "Net banking", BANK_TRANSFER: "Bank transfer", CHEQUE: "Cheque" };
+const METHODS: Record<string, string> = { ONLINE: "Online (Razorpay)", CASH: "Cash", CARD: "Card (POS)", UPI: "UPI", NET_BANKING: "Net banking", BANK_TRANSFER: "Bank transfer", CHEQUE: "Cheque" };
 
 function csv(rows: (string | number)[][], name: string) {
   const body = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");

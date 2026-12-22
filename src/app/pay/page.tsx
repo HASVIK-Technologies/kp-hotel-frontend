@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
 import { ApiError, publicApi } from "@/services/api";
-import { startCheckout } from "@/lib/cashfree-checkout";
+import { CheckoutDismissed, startCheckout } from "@/lib/checkout";
 import { Button } from "@/components/ui/Button";
 import { LogoMark } from "@/components/ui/Logo";
 import { fmtDate, inrPaise } from "@/lib/format";
@@ -29,7 +29,8 @@ function PayInvoice() {
       const r = await publicApi.payInvoice(id, t);
       await startCheckout(r.payment);
     } catch (e) {
-      setError((e as Error).message);
+      // Closing the payment window isn't an error worth shouting about: they can press Pay again.
+      if (!(e instanceof CheckoutDismissed)) setError((e as Error).message);
       setBusy(false);
     }
   };
@@ -50,7 +51,7 @@ function PayInvoice() {
                 <p className="price text-5xl text-green">{inrPaise(s.balancePaise)}</p>
                 <p className="mt-1 text-xs text-muted">Invoice total {inrPaise(s.totalPaise)} · due {fmtDate(s.dueDate)}</p>
                 <Button size="lg" className="mt-7 w-full" loading={busy} onClick={pay}><Lock className="size-4" aria-hidden /> Pay {inrPaise(s.balancePaise)} securely</Button>
-                <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted"><ShieldCheck className="size-3.5" aria-hidden /> Cards · UPI · Net banking via Cashfree</p>
+                <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted"><ShieldCheck className="size-3.5" aria-hidden /> Cards · UPI · Net banking via Razorpay</p>
               </>
             ) : (
               <p className="mt-6 flex items-center justify-center gap-2 font-semibold text-action"><CheckCircle2 className="size-5" aria-hidden /> This invoice is fully paid. Thank you!</p>

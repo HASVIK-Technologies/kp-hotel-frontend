@@ -17,7 +17,7 @@ import { useLoad } from "@/hooks/useLoad";
 import { cn } from "@/lib/cn";
 
 const METHOD_LABEL: Record<string, string> = {
-  ONLINE: "Online (Cashfree)", CASH: "Cash", CARD: "Card (POS)", UPI: "UPI", NET_BANKING: "Net banking", BANK_TRANSFER: "Bank transfer / NEFT / RTGS", CHEQUE: "Cheque",
+  ONLINE: "Online (Razorpay)", CASH: "Cash", CARD: "Card (POS)", UPI: "UPI", NET_BANKING: "Net banking", BANK_TRANSFER: "Bank transfer / NEFT / RTGS", CHEQUE: "Cheque",
 };
 const OFFLINE_METHODS = ["CASH", "CARD", "UPI", "NET_BANKING", "BANK_TRANSFER", "CHEQUE"] as const;
 

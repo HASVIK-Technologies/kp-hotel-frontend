@@ -88,7 +88,7 @@ const guestFields = {
 
 /**
  * Checkout collects contact + GST details only. Card / UPI / net-banking details are entered on
- * Cashfree's hosted page, so none of that is validated (or even seen) by this site.
+ * the payment gateway's page, so none of that is validated (or even seen) by this site.
  */
 export const checkoutSchema = z
   .object({ ...guestFields, method: z.enum(["online", "hotel"]) })
