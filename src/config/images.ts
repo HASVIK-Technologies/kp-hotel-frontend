@@ -16,7 +16,7 @@ export const IMAGE_BASE = "/images";
 export const IMAGES = {
   brand: {
     /** Round "KP" badge used in the header, footer, admin and 404 page. */
-    logoMark: "brand/logo-mark.svg",
+    logoMark: "brand/logo-mark.png",
   },
   home: {
     hero: "home/hero.jpg",

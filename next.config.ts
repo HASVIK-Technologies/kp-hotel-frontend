@@ -9,6 +9,7 @@ const config: NextConfig = {
   output: "export",
   trailingSlash: true,
   reactStrictMode: true,
+  experimental: { agentUpgrade: "security" },
   // dev only: let the site hydrate when opened via 127.0.0.1 or a LAN address (phone testing)
   allowedDevOrigins: ["127.0.0.1", "localhost", "192.168.*.*", "10.*.*.*"],
   poweredByHeader: false,

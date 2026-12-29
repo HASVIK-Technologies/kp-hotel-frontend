@@ -2,14 +2,16 @@ import { cn } from "@/lib/cn";
 import { IMAGES, imageUrl } from "@/config/images";
 
 /**
- * Round "KP" badge. The artwork is the file `public/images/brand/logo-mark.svg`:
+ * Round "KP" badge. The artwork is the file `public/images/brand/logo-mark.png`:
  * replace that file with the official logo (any square SVG/PNG; if it's a PNG update the path in config/images.ts).
  */
 export function LogoMark({ className, size = 44 }: { className?: string; size?: number }) {
   return (
     // Plain <img>: tiny, above the fold on every page, and SVG needs no optimisation.
     // eslint-disable-next-line @next/next/no-img-element
+   <div className="bg-white rounded-full p-1">
     <img src={imageUrl(IMAGES.brand.logoMark)} width={size} height={size} alt="KP Hotel" className={cn("shrink-0 object-contain", className)} />
+   </div>
   );
 }
 

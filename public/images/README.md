@@ -6,7 +6,7 @@ No code change, no rebuild of anything else. (Developers: all names are listed i
 ```
 public/images/
 ├─ brand/
-│   └─ logo-mark.svg        ← the round "KP" logo (header, footer, admin, 404, emails use text)
+│   └─ logo-mark.png        ← the round "KP" logo (header, footer, admin, 404, emails use text)
 ├─ home/
 │   ├─ hero.jpg             ← big photo at the top of the homepage                    (2000 × 1200)
 │   ├─ hotel-exterior.jpg   ← About page photo + gallery + gallery page banner         (1600 × 1000)
@@ -31,7 +31,7 @@ public/images/
 If your file has a different extension (for example `hero.png` or `hero.webp`), tell the developer, or change that one word in `src/config/images.ts`.
 
 ## Replace the logo
-Overwrite `brand/logo-mark.svg` with your logo (square; SVG or PNG — for PNG also change the path in `src/config/images.ts`
+Overwrite `brand/logo-mark.png` with your logo (square; SVG or PNG — for PNG also change the path in `src/config/images.ts`
 → `brand.logoMark`). The favicon is `src/app/icon.svg`.
 
 ## Add a new room with its own photos

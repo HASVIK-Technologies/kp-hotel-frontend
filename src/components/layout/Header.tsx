@@ -69,7 +69,13 @@ export function Header() {
             <Logo light={!solid} compact />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
+          <nav
+            aria-label="Primary"
+            className={cn(
+              "hidden items-center gap-0.5 rounded-full p-1.5 xl:flex",
+              solid ? "bg-transparent" : "border border-white/15 bg-green-900/55 shadow-lg shadow-black/10 backdrop-blur-xl",
+            )}
+          >
             {[{ href: "/", label: "Home" }, { href: "/about", label: "About" }, ...NAV, { href: "/contact", label: "Contact" }].map((l) => {
               const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
               return (
@@ -78,13 +84,12 @@ export function Header() {
                   href={l.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-3.5 py-2 text-[0.88rem] font-semibold transition-colors",
-                    solid ? "text-ink/80 hover:text-green" : "text-white/90 hover:text-white",
-                    active && (solid ? "text-green" : "text-white"),
+                    "rounded-full px-3 py-2 text-[0.82rem] font-semibold leading-none transition-colors",
+                    solid ? "text-ink/75 hover:bg-green/5 hover:text-green" : "text-white/85 hover:bg-white/10 hover:text-white",
+                    active && (solid ? "bg-green/10 text-green" : "bg-white/15 text-white"),
                   )}
                 >
                   {l.label}
-                  {active && <span className={cn("absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full", solid ? "bg-brass" : "bg-brass-light")} />}
                 </Link>
               );
             })}
