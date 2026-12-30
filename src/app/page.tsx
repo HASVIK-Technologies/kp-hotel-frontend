@@ -1,9 +1,7 @@
 import { Hero } from "@/features/home/Hero";
 import { RoomsSection } from "@/features/home/RoomsSection";
-import {
-  RestaurantBand, BanquetsSection, ConferenceBand, WhySection,
-  GalleryStrip, OffersSection, Testimonials, PlanCta,
-} from "@/features/home/Sections";
+import { RestaurantBand, ConferenceBand, WhySection, Testimonials, PlanCta } from "@/features/home/Sections";
+import { BanquetsSection, GalleryStrip, OffersSection } from "@/features/home/DynamicSections";
 
 export default function HomePage() {
   return (

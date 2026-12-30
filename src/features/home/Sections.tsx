@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, MapPin, BedDouble, UtensilsCrossed, PartyPopper, Presentation, Wifi, MonitorPlay, Armchair, Coffee, Star, Quote, Users, Calendar } from "lucide-react";
 import { IMAGES } from "@/config/images";
-import { HALLS } from "@/content/events";
-import { OFFERS, type Offer } from "@/content/offers";
 import { TESTIMONIALS, WHY } from "@/content/home";
-import { GALLERY } from "@/content/gallery";
 import { Section, SectionHead } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Photo } from "@/components/ui/Photo";
@@ -27,32 +24,6 @@ export function RestaurantBand() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-export function BanquetsSection() {
-  return (
-    <Section>
-      <SectionHead title="Banquets & Events" sub="Perfect venue for weddings, parties and special occasions." href="/banquets" linkLabel="View All Venues" />
-      <ul className="grid gap-5 md:grid-cols-3">
-        {HALLS.map((h, i) => (
-          <li key={h.slug}>
-            <Reveal delay={i * 0.08} className="h-full">
-              <Link href="/banquets#halls" className="group block overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-line transition-all hover:-translate-y-1 hover:shadow-lift">
-                <Photo src={h.image} alt={h.name} className="aspect-[16/10] [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" sizes="(min-width:768px) 33vw, 100vw" />
-                <div className="p-5">
-                  <h3 className="text-2xl text-green">{h.name}</h3>
-                  <ul className="mt-3 space-y-1.5 text-sm text-muted">
-                    <li className="flex items-center gap-2"><Users className="size-4 text-brass-deep" aria-hidden /> Upto {h.capacity} Guests</li>
-                    <li className="flex items-center gap-2"><PartyPopper className="size-4 text-brass-deep" aria-hidden /> {h.blurb}</li>
-                  </ul>
-                </div>
-              </Link>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-    </Section>
   );
 }
 

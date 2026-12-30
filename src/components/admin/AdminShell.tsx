@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import { usePath } from "@/hooks/usePath";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
-  BarChart3, BedDouble, Building2, CalendarCheck, FileText, Landmark, LayoutDashboard, LogOut, Menu, PartyPopper,
-  Percent, Settings, Wallet, X, Loader2,
-} from "lucide-react";
+  BadgePercent, BarChart3, BedDouble, Building2, CalendarCheck, FileText, Images, Landmark, LayoutDashboard, LogOut, Menu, PartyPopper,
+  Percent, Settings, Wallet, X, Loader2, Warehouse } from "lucide-react";
 import { adminApi } from "@/services/api";
 import { routes } from "@/config/routes";
 import type { SessionUser } from "@/types/api";
@@ -22,6 +21,9 @@ const ITEMS = [
   { href: "/admin/customers", label: "B2B Customers", Icon: Building2 },
   { href: "/admin/events", label: "Events & Enquiries", Icon: PartyPopper },
   { href: "/admin/rooms", label: "Rooms & Rates", Icon: BedDouble },
+  { href: "/admin/offers", label: "Offers", Icon: BadgePercent },
+  { href: "/admin/banquet-halls", label: "Banquet halls", Icon: Warehouse },
+  { href: "/admin/gallery", label: "Gallery", Icon: Images },
   { href: "/admin/tax", label: "Tax rules (GST)", Icon: Percent },
   { href: "/admin/reports", label: "Reports", Icon: BarChart3 },
   { href: "/admin/settings", label: "Settings & Staff", Icon: Settings },
