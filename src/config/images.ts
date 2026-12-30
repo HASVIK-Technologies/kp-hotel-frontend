@@ -1,3 +1,5 @@
+import { API_URL } from "@/services/api/client";
+
 /**
  * ONE place that lists every picture on the website.
  *
@@ -13,10 +15,13 @@
  */
 export const IMAGE_BASE = "/images";
 
+/** Pictures uploaded by staff are stored as "media/<sha256>.jpg" and served by the API. */
+const UPLOAD_REF = /^media\/[a-f0-9]{64}\.(jpg|png|webp)$/;
+
 export const IMAGES = {
   brand: {
     /** Round "KP" badge used in the header, footer, admin and 404 page. */
-    logoMark: "brand/logo-mark.svg",
+    logoMark: "brand/logo-mark.png",
   },
   home: {
     hero: "home/hero.jpg",
@@ -46,12 +51,14 @@ export const IMAGES = {
 
 /** Full public URL for an image path from the registry above (or any absolute URL / root path). */
 export function imageUrl(path: string): string {
+  if (UPLOAD_REF.test(path)) return `${API_URL}/api/v1/${path}`;
   if (/^(https?:)?\/\//.test(path) || path.startsWith("/")) return path;
   return `${IMAGE_BASE}/${path}`;
 }
 
-/** Room photos live in public/images/rooms/. The API stores only the file name. */
+/** Room photos are uploads by staff (media/<hash>.jpg) or older bundled files in public/images/rooms/. */
 export function roomImageUrl(name: string): string {
+  if (UPLOAD_REF.test(name)) return `${API_URL}/api/v1/${name}`;
   if (/^(https?:)?\/\//.test(name) || name.startsWith("/")) return name;
   return `${IMAGE_BASE}/rooms/${name}`;
 }

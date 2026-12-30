@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { AMENITY_FLAGS, ROOM_TYPES, ROOM_VIEWS, type Room, type RoomInput } from "@/types/api";
 
-/** An image is a file name inside public/images/rooms/ (e.g. "deluxe-room-1.jpg") or an https:// URL. */
+/** A room photo: an uploaded picture (media/<hash>.jpg), a legacy file name inside public/images/rooms/, or an https:// URL. */
 const imageRef = z
   .string()
   .trim()
-  .regex(/^(https:\/\/\S+|[\w\-./]+\.(jpe?g|png|webp|avif|svg))$/i, "Use a file name like deluxe-room-1.jpg (or an https:// URL)");
+  .regex(/^(https:\/\/\S+|media\/[a-f0-9]{64}\.(jpg|png|webp)|(?!media\/)[\w\-./]+\.(jpe?g|png|webp|avif|svg))$/i, "Upload a photo for this slot");
 
 /**
  * Form-friendly shape (strings/objects the inputs need). `toRoomInput()` converts it to the API body.

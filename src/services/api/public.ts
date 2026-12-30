@@ -1,4 +1,4 @@
-import type { Booking, Catalog, GatewaySession, GuestInvoiceInfo, PublicRoom, QuoteRequest, QuoteResponse } from "@/types/api";
+import type { Booking, Catalog, GatewaySession, GuestInvoiceInfo, PublicContent, PublicRoom, QuoteRequest, QuoteResponse } from "@/types/api";
 import { get, post, qs } from "./client";
 
 /** How a guest proves they may see a booking: the signed token from booking time, or the booking e-mail. */
@@ -28,6 +28,7 @@ export const publicApi = {
   rooms: () => get<{ rooms: PublicRoom[] }>("/rooms"),
   room: (slug: string) => get<{ room: PublicRoom }>(`/rooms/${encodeURIComponent(slug)}`),
   catalog: () => get<Catalog>("/catalog"),
+  content: () => get<PublicContent>("/content"),
   quote: (body: QuoteRequest) => post<QuoteResponse>("/quotes", body),
 
   createBooking: (body: unknown) => post<CreateBookingResponse>("/bookings", body),

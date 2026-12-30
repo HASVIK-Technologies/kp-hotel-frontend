@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: "Hotel KP & Restaurant, Comfortable Stay. Delicious Food. Memorable Events.", template: "%s · Hotel KP & Restaurant" },
   description: "Book comfortable rooms and suites, dine at our multi-cuisine restaurant, and host weddings and conferences at Hotel KP & Restaurant, Rasra, Ballia.",
   openGraph: { type: "website", siteName: "Hotel KP & Restaurant", locale: "en_IN" },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#1F3D33", width: "device-width", initialScale: 1 };

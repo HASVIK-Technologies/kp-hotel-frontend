@@ -1,7 +1,7 @@
 import type {
-  AuditEntry, Booking, Customer, Dashboard, Enquiry, Invoice, InvoiceDetail, InvoicePreview, InvoiceRow, Ledger, Payment, Room, RoomInput, SessionUser, StaffUser, TaxRule,
+  AdminContent, AdminGalleryItem, AdminHall, AdminOffer, AuditEntry, Booking, Customer, Dashboard, Enquiry, Invoice, InvoiceDetail, InvoicePreview, InvoiceRow, Ledger, Payment, Room, RoomInput, SessionUser, StaffUser, TaxRule,
 } from "@/types/api";
-import { apiUrl, get, patch, post, put, qs } from "./client";
+import { apiUrl, get, patch, post, put, qs, request } from "./client";
 
 export interface GstSummary {
   from: string;
@@ -26,6 +26,22 @@ export const adminApi = {
   logout: () => post<{ ok: true }>("/auth/logout"),
   me: () => get<{ user: SessionUser }>("/auth/me"),
   dashboard: () => get<Dashboard>("/admin/dashboard"),
+
+  /* website content (gallery, banquet halls, offers) */
+  content: () => get<AdminContent>("/admin/content"),
+  uploadMedia: (filename: string, dataBase64: string) => post<{ ref: string; sizeBytes: number }>("/admin/media", { filename, dataBase64 }),
+  createGalleryItem: (body: unknown) => post<{ item: AdminGalleryItem }>("/admin/content/gallery", body),
+  updateGalleryItem: (id: string, body: unknown) => patch<{ item: AdminGalleryItem }>(`/admin/content/gallery/${id}`, body),
+  deleteGalleryItem: (id: string) => request<{ ok: true }>(`/admin/content/gallery/${id}`, { method: "DELETE" }),
+  reorderGallery: (ids: string[]) => post<{ ok: true }>("/admin/content/gallery/reorder", { ids }),
+  createHall: (body: unknown) => post<{ item: AdminHall }>("/admin/content/halls", body),
+  updateHall: (id: string, body: unknown) => patch<{ item: AdminHall }>(`/admin/content/halls/${id}`, body),
+  deleteHall: (id: string) => request<{ ok: true }>(`/admin/content/halls/${id}`, { method: "DELETE" }),
+  reorderHalls: (ids: string[]) => post<{ ok: true }>("/admin/content/halls/reorder", { ids }),
+  createOffer: (body: unknown) => post<{ item: AdminOffer }>("/admin/content/offers", body),
+  updateOffer: (id: string, body: unknown) => patch<{ item: AdminOffer }>(`/admin/content/offers/${id}`, body),
+  deleteOffer: (id: string) => request<{ ok: true }>(`/admin/content/offers/${id}`, { method: "DELETE" }),
+  reorderOffers: (ids: string[]) => post<{ ok: true }>("/admin/content/offers/reorder", { ids }),
 
   /* bookings */
   bookings: () => get<{ bookings: Booking[] }>("/admin/bookings"),

@@ -4,13 +4,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormProvider, useFieldArray, useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ImagePlus, Trash2 } from "lucide-react";
+import { ImagePlus, Loader2, Trash2, Upload } from "lucide-react";
 import { AdminCheckGroup, AdminSelect, AdminText, AdminTextarea } from "@/components/admin/fields";
-import { btn, Card, ErrorNote, inputCls } from "@/components/admin/primitives";
+import { btn, Card, ErrorNote } from "@/components/admin/primitives";
 import { Notice } from "@/components/admin/ui";
 import { Photo } from "@/components/ui/Photo";
 import { roomImageUrl } from "@/config/images";
 import { routes } from "@/config/routes";
+import { blobToBase64, prepareImage } from "@/lib/image-resize";
 import { ApiError, adminApi } from "@/services/api";
 import { AMENITY_FLAGS, ROOM_TYPES, ROOM_VIEWS, type Room } from "@/types/api";
 import { emptyRoomForm, roomFormSchema, roomToForm, toRoomInput, type RoomFormValues } from "./room-form.schema";
@@ -28,9 +29,25 @@ export function RoomForm({ room }: { room?: Room }) {
     mode: "onTouched",
     defaultValues: room ? roomToForm(room) : emptyRoomForm,
   });
-  const { control, register, handleSubmit, watch, setError, formState: { errors, isSubmitting } } = form;
+  const { control, register, handleSubmit, watch, setError, setValue, formState: { errors, isSubmitting } } = form;
   const images = useFieldArray({ control, name: "images" });
   const watched = watch("images");
+  const [uploading, setUploading] = useState<number | null>(null);
+  const [uploadError, setUploadError] = useState<{ index: number; message: string } | null>(null);
+
+  const upload = async (i: number, file?: File) => {
+    if (!file) return;
+    setUploading(i);
+    setUploadError(null);
+    try {
+      const { ref } = await adminApi.uploadMedia(file.name, await blobToBase64(await prepareImage(file)));
+      setValue(`images.${i}.name`, ref, { shouldDirty: true, shouldValidate: true });
+    } catch (e) {
+      setUploadError({ index: i, message: (e as Error).message });
+    } finally {
+      setUploading(null);
+    }
+  };
 
   const onSubmit = async (v: RoomFormValues) => {
     setServerError(null);
@@ -90,30 +107,40 @@ export function RoomForm({ room }: { room?: Room }) {
 
         <Card title="Photos">
           <Notice tone="info">
-            Copy your photos into <b>frontend/public/images/rooms/</b>, then type each file name below (e.g. <code>heritage-suite-1.jpg</code>). The first image is the main photo.
+            Upload your room photos (JPG, PNG or WebP; large photos are shrunk automatically). The first photo is the main one shown on the rooms page.
           </Notice>
           <ul className="mt-4 space-y-3">
-            {images.fields.map((f, i) => (
-              <li key={f.id} className="flex items-start gap-3">
-                {watched?.[i]?.name ? (
-                  <Photo src={roomImageUrl(watched[i].name)} alt="" sizes="96px" className="h-16 w-24 shrink-0 rounded-lg ring-1 ring-slate-200" />
-                ) : (
-                  <span className="grid h-16 w-24 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-300 ring-1 ring-slate-200" aria-hidden><ImagePlus className="size-5" /></span>
-                )}
-                <div className="flex-1">
-                  <label className="sr-only" htmlFor={`img-${i}`}>Image {i + 1} file name</label>
-                  <input id={`img-${i}`} className={inputCls} placeholder="file-name.jpg" aria-invalid={!!errors.images?.[i]?.name} {...register(`images.${i}.name` as const)} />
-                  {errors.images?.[i]?.name?.message && <p role="alert" className="mt-1 text-xs font-medium text-rose-600">{errors.images[i]?.name?.message}</p>}
-                </div>
-                <button type="button" onClick={() => images.remove(i)} disabled={images.fields.length === 1} aria-label={`Remove image ${i + 1}`} className="grid size-11 place-items-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40">
-                  <Trash2 className="size-4" aria-hidden />
-                </button>
-              </li>
-            ))}
+            {images.fields.map((f, i) => {
+              const msg = uploadError?.index === i ? uploadError.message : errors.images?.[i]?.name?.message;
+              return (
+                <li key={f.id} className="flex items-center gap-3">
+                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200">
+                    {watched?.[i]?.name ? (
+                      <Photo src={roomImageUrl(watched[i].name)} alt={`Photo ${i + 1}`} sizes="96px" className="absolute inset-0" />
+                    ) : (
+                      <span className="grid h-full place-items-center text-slate-300" aria-hidden><ImagePlus className="size-5" /></span>
+                    )}
+                    {uploading === i && <span className="absolute inset-0 grid place-items-center bg-white/70"><Loader2 className="size-5 animate-spin text-slate-600" aria-label="Uploading" /></span>}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <input type="hidden" {...register(`images.${i}.name` as const)} />
+                    <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 has-[:disabled]:opacity-50">
+                      <Upload className="size-4" aria-hidden /> {watched?.[i]?.name ? "Replace photo" : "Upload photo"}
+                      <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={uploading !== null} onChange={(e) => { void upload(i, e.target.files?.[0]); e.target.value = ""; }} />
+                    </label>
+                    {i === 0 && <span className="ml-3 text-xs font-semibold text-slate-400">Main photo</span>}
+                    {msg && <p role="alert" className="mt-1 text-xs font-medium text-rose-600">{msg}</p>}
+                  </div>
+                  <button type="button" onClick={() => images.remove(i)} disabled={images.fields.length === 1} aria-label={`Remove photo ${i + 1}`} className="grid size-11 place-items-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:opacity-40">
+                    <Trash2 className="size-4" aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
           </ul>
           {typeof errors.images?.message === "string" && <p role="alert" className="mt-2 text-xs font-medium text-rose-600">{errors.images.message}</p>}
           <button type="button" onClick={() => images.append({ name: "" })} disabled={images.fields.length >= 8} className={`${btn.ghost} mt-4`}>
-            <ImagePlus className="size-4" aria-hidden /> Add another image
+            <ImagePlus className="size-4" aria-hidden /> Add another photo
           </button>
         </Card>
 
