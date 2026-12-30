@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Check, MapPin, BedDouble, UtensilsCrossed, PartyPopper, Presentation, Wifi, MonitorPlay, Armchair, Coffee, Star, Quote, Users, Calendar } from "lucide-react";
 import { IMAGES } from "@/config/images";
+import { GALLERY } from "@/content/gallery";
+import { OFFERS, type Offer } from "@/content/offers";
 import { TESTIMONIALS, WHY } from "@/content/home";
 import { Section, SectionHead } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
