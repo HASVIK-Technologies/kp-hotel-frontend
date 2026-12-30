@@ -372,3 +372,26 @@ export interface AuditEntry {
   target: string;
   detail?: unknown;
 }
+
+/* ------------------------------------------------------- website content */
+export interface PublicContent {
+  gallery: { id: string; title: string; cat: "Rooms" | "Dining" | "Events"; photo: string; tall?: boolean }[];
+  halls: { slug: string; name: string; capacity: number; seated: number; sqft: number; ceiling: string; blurb: string; image: string }[];
+  offers: { id: string; title: string; badge: string; desc: string; cta: string; href: string; image: string; code?: string; terms: string }[];
+}
+
+export type GalleryCategory = "ROOMS" | "DINING" | "EVENTS";
+export interface AdminGalleryItem { id: string; title: string; category: GalleryCategory; image: string; tall: boolean; sortOrder: number; active: boolean }
+export interface AdminHall { id: string; slug: string; name: string; capacity: number; seated: number; sqft: number; ceiling: string; blurb: string; image: string; sortOrder: number; active: boolean }
+export interface AdminOffer {
+  id: string; slug: string; title: string; badge: string; description: string; ctaLabel: string; ctaHref: string; image: string;
+  promoCode?: string; terms: string; validFrom?: string; validUntil?: string; sortOrder: number; active: boolean;
+  /** True when the code gives a real discount at checkout. */
+  promoLive: boolean;
+}
+export interface AdminContent {
+  gallery: AdminGalleryItem[];
+  halls: AdminHall[];
+  offers: AdminOffer[];
+  promoCodes: { code: string; label: string; percent: number }[];
+}

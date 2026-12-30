@@ -31,8 +31,13 @@ public/images/
 If your file has a different extension (for example `hero.png` or `hero.webp`), tell the developer, or change that one word in `src/config/images.ts`.
 
 ## Replace the logo
+<<<<<<< HEAD
 Overwrite `brand/logo-mark.png` with your logo (square; SVG or PNG — for PNG also change the path in `src/config/images.ts`
 → `brand.logoMark`). The favicon is `src/app/icon.svg`.
+=======
+Overwrite `brand/logo-mark.png` with your logo (square, transparent PNG; if you switch format also change the path in `src/config/images.ts`
+→ `brand.logoMark`). `brand/logo-full.png` is the badge with the "Group" wording. The favicon is `src/app/icon.png`.
+>>>>>>> feature/migration
 
 ## Add a new room with its own photos
 1. Copy your room photos here: `public/images/rooms/heritage-suite-1.jpg`, `heritage-suite-2.jpg`, …

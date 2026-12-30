@@ -2,8 +2,8 @@ import { cn } from "@/lib/cn";
 import { IMAGES, imageUrl } from "@/config/images";
 
 /**
- * Round "KP" badge. The artwork is the file `public/images/brand/logo-mark.png`:
- * replace that file with the official logo (any square SVG/PNG; if it's a PNG update the path in config/images.ts).
+ * Round red "KP" badge (KP Group logo). The artwork is `public/images/brand/logo-mark.png` (transparent PNG);
+ * `logo-full.png` is the same badge with the "Group" wording, for light backgrounds. To change it, replace the file (or update the path in config/images.ts).
  */
 export function LogoMark({ className, size = 44 }: { className?: string; size?: number }) {
   return (

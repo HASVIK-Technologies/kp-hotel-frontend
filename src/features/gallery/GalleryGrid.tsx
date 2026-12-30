@@ -4,7 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Photo } from "@/components/ui/Photo";
 import { TabPills } from "@/components/ui/TabPills";
-import { GALLERY, type GalleryCat } from "@/content/gallery";
+import type { GalleryCat } from "@/content/gallery";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { useContent } from "@/hooks/useContent";
 import { useDialog } from "@/hooks/useDialog";
 import { cn } from "@/lib/cn";
 
@@ -14,7 +16,8 @@ const TABS: { id: Cat; label: string }[] = [{ id: "All", label: "All" }, { id: "
 export function GalleryGrid() {
   const [cat, setCat] = useState<Cat>("All");
   const [idx, setIdx] = useState<number | null>(null);
-  const items = GALLERY.filter((g) => cat === "All" || g.cat === cat);
+  const { gallery, loading } = useContent();
+  const items = gallery.filter((g) => cat === "All" || g.cat === cat);
   const closeRef = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -39,6 +42,9 @@ export function GalleryGrid() {
   return (
     <>
       <TabPills tabs={TABS} value={cat} onChange={setCat} label="Gallery category" className="mb-8" />
+
+      {loading && <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3" role="status" aria-label="Loading gallery">{[0, 1, 2, 3, 4, 5].map((i) => <li key={i}><Skeleton className="aspect-[4/3]" /></li>)}</ul>}
+      {!loading && items.length === 0 && <p className="py-16 text-center text-muted">No pictures here yet. Please check back soon.</p>}
 
       <ul className="columns-2 gap-3 sm:gap-4 lg:columns-3 [&>li]:mb-3 sm:[&>li]:mb-4">
         {items.map((g, i) => (
