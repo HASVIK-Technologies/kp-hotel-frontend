@@ -21,7 +21,7 @@ interface PhotoProps {
 export function Photo({ src, alt, sizes = "(min-width:1024px) 33vw, 100vw", className, priority }: PhotoProps) {
   const [failed, setFailed] = useState(false);
   return (
-    <div className={cn("relative overflow-hidden bg-gradient-to-br from-green-700 via-green to-brass/60", className)}>
+    <div className={cn("relative overflow-hidden bg-linear-to-br from-green-700 via-green to-brass/60", className)}>
       {!failed && <Image src={imageUrl(src)} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" onError={() => setFailed(true)} />}
     </div>
   );

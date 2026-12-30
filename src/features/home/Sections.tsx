@@ -114,7 +114,7 @@ export function WhySection() {
 export function GalleryStrip() {
   const items = GALLERY.slice(0, 7);
   return (
-    <section className="bg-green py-14 text-white sm:py-20">
+    <section className="overflow-x-clip bg-green py-14 text-white sm:py-20">
       <div className="container-x grid items-center gap-8 lg:grid-cols-[minmax(0,20rem)_1fr]">
         <div>
           <h2 className="text-4xl text-white sm:text-5xl">Our Gallery</h2>

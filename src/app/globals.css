@@ -26,9 +26,11 @@
   --shadow-lift: 0 2px 4px rgb(20 22 26 / 0.05), 0 18px 40px -12px rgb(31 61 51 / 0.28);
 
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-image-zoom: hero-image-zoom 6s cubic-bezier(0.2, 0.65, 0.3, 1) both;
   --animate-sheet: sheet 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pop: pop 0.18s ease-out both;
   @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes hero-image-zoom { from { transform: scale(1.16); } to { transform: scale(1); } }
   @keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
   @keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
 }
@@ -50,7 +52,7 @@
   button, a, [role="button"], select, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   ::selection { background: var(--color-brass-light); color: var(--color-ink); }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
 
